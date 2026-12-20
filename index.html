@@ -431,7 +431,7 @@
           ${urls.map((u, i) => `
             <li>
               <span class="url-index">${String(i + 1).padStart(2, '0')}</span>
-              <span class="url-text">${u}</span>
+              <span class="url-text"></span>
             </li>
           `).join('')}
         </ul>
@@ -440,6 +440,9 @@
           Your browser blocked the popups. Allow popups for this site, then click the button again.
         </div>
       `;
+
+      // The URLs come from whoever made the link, so they go in as text. As HTML, one could run a script here.
+      app.querySelectorAll('.url-text').forEach((el, i) => { el.textContent = urls[i]; });
 
       window.openTabs = () => {
         const btn = event.currentTarget;
